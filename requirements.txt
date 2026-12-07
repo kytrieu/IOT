@@ -1,0 +1,14 @@
+# chạy pipeline / server
+numpy
+opencv-python-headless
+pillow
+onnxruntime
+fastapi
+uvicorn
+python-multipart
+# chỉ cần khi huấn luyện lại / đánh giá
+torch
+torchvision
+timm
+scikit-learn
+matplotlib

@@ -1,0 +1,25 @@
+# IDE-local files
+.idea/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+secrets.h
+
+# Local datasets and generated inference output
+/ds/
+/src/ketqua/
+
+# Captured camera data and SQLite sidecar files
+*.sqlite3
+*.sqlite3-*
+
+# Downloaded/training checkpoints; the ONNX deployment model remains tracked
+/models/*.pt
+/models/*.pth
+*.docx

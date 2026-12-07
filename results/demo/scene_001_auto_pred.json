@@ -1,0 +1,325 @@
+{
+ "image_size": [
+  320,
+  240
+ ],
+ "mode": "auto",
+ "threshold": 0.5,
+ "n_plants": 13,
+ "n_diseased": 5,
+ "plants": [
+  {
+   "id": 1,
+   "label": "diseased",
+   "p_diseased": 0.588,
+   "uncertain": true,
+   "lesion_ratio": 0.039,
+   "box": [
+    13,
+    6,
+    73,
+    70
+   ],
+   "box_norm": [
+    0.0406,
+    0.025,
+    0.2281,
+    0.2917
+   ],
+   "centroid": [
+    43.0,
+    37.7
+   ],
+   "area_px": 2752
+  },
+  {
+   "id": 2,
+   "label": "diseased",
+   "p_diseased": 0.957,
+   "uncertain": false,
+   "lesion_ratio": 0.087,
+   "box": [
+    88,
+    8,
+    145,
+    65
+   ],
+   "box_norm": [
+    0.275,
+    0.0333,
+    0.4531,
+    0.2708
+   ],
+   "centroid": [
+    116.3,
+    36.9
+   ],
+   "area_px": 2216
+  },
+  {
+   "id": 3,
+   "label": "healthy",
+   "p_diseased": 0.453,
+   "uncertain": true,
+   "lesion_ratio": 0.011,
+   "box": [
+    169,
+    14,
+    236,
+    79
+   ],
+   "box_norm": [
+    0.5281,
+    0.0583,
+    0.7375,
+    0.3292
+   ],
+   "centroid": [
+    202.9,
+    46.4
+   ],
+   "area_px": 3184
+  },
+  {
+   "id": 4,
+   "label": "healthy",
+   "p_diseased": 0.413,
+   "uncertain": true,
+   "lesion_ratio": 0.098,
+   "box": [
+    255,
+    5,
+    295,
+    62
+   ],
+   "box_norm": [
+    0.7969,
+    0.0208,
+    0.9219,
+    0.2583
+   ],
+   "centroid": [
+    274.5,
+    32.5
+   ],
+   "area_px": 1486
+  },
+  {
+   "id": 5,
+   "label": "healthy",
+   "p_diseased": 0.11,
+   "uncertain": false,
+   "lesion_ratio": 0.009,
+   "box": [
+    0,
+    81,
+    72,
+    154
+   ],
+   "box_norm": [
+    0.0,
+    0.3375,
+    0.225,
+    0.6417
+   ],
+   "centroid": [
+    35.6,
+    117.3
+   ],
+   "area_px": 3818
+  },
+  {
+   "id": 6,
+   "label": "healthy",
+   "p_diseased": 0.282,
+   "uncertain": false,
+   "lesion_ratio": 0.004,
+   "box": [
+    81,
+    79,
+    155,
+    151
+   ],
+   "box_norm": [
+    0.2531,
+    0.3292,
+    0.4844,
+    0.6292
+   ],
+   "centroid": [
+    117.4,
+    115.3
+   ],
+   "area_px": 3782
+  },
+  {
+   "id": 7,
+   "label": "healthy",
+   "p_diseased": 0.469,
+   "uncertain": true,
+   "lesion_ratio": 0.042,
+   "box": [
+    166,
+    95,
+    238,
+    157
+   ],
+   "box_norm": [
+    0.5188,
+    0.3958,
+    0.7438,
+    0.6542
+   ],
+   "centroid": [
+    200.7,
+    122.3
+   ],
+   "area_px": 2904
+  },
+  {
+   "id": 8,
+   "label": "diseased",
+   "p_diseased": 0.95,
+   "uncertain": false,
+   "lesion_ratio": 0.373,
+   "box": [
+    246,
+    89,
+    304,
+    152
+   ],
+   "box_norm": [
+    0.7688,
+    0.3708,
+    0.95,
+    0.6333
+   ],
+   "centroid": [
+    274.8,
+    125.9
+   ],
+   "area_px": 1917
+  },
+  {
+   "id": 9,
+   "label": "diseased",
+   "p_diseased": 0.938,
+   "uncertain": false,
+   "lesion_ratio": 0.153,
+   "box": [
+    293,
+    96,
+    313,
+    127
+   ],
+   "box_norm": [
+    0.9156,
+    0.4,
+    0.9781,
+    0.5292
+   ],
+   "centroid": [
+    303.8,
+    113.3
+   ],
+   "area_px": 380
+  },
+  {
+   "id": 10,
+   "label": "healthy",
+   "p_diseased": 0.409,
+   "uncertain": true,
+   "lesion_ratio": 0.02,
+   "box": [
+    11,
+    175,
+    65,
+    237
+   ],
+   "box_norm": [
+    0.0344,
+    0.7292,
+    0.2031,
+    0.9875
+   ],
+   "centroid": [
+    40.1,
+    207.8
+   ],
+   "area_px": 1945
+  },
+  {
+   "id": 11,
+   "label": "healthy",
+   "p_diseased": 0.174,
+   "uncertain": false,
+   "lesion_ratio": 0.051,
+   "box": [
+    89,
+    174,
+    152,
+    239
+   ],
+   "box_norm": [
+    0.2781,
+    0.725,
+    0.475,
+    0.9958
+   ],
+   "centroid": [
+    121.2,
+    205.8
+   ],
+   "area_px": 2359
+  },
+  {
+   "id": 12,
+   "label": "diseased",
+   "p_diseased": 0.7,
+   "uncertain": false,
+   "lesion_ratio": 0.002,
+   "box": [
+    156,
+    162,
+    229,
+    231
+   ],
+   "box_norm": [
+    0.4875,
+    0.675,
+    0.7156,
+    0.9625
+   ],
+   "centroid": [
+    193.8,
+    195.4
+   ],
+   "area_px": 3354
+  },
+  {
+   "id": 13,
+   "label": "healthy",
+   "p_diseased": 0.468,
+   "uncertain": true,
+   "lesion_ratio": 0.178,
+   "box": [
+    243,
+    162,
+    315,
+    239
+   ],
+   "box_norm": [
+    0.7594,
+    0.675,
+    0.9844,
+    0.9958
+   ],
+   "centroid": [
+    279.0,
+    199.8
+   ],
+   "area_px": 3360
+  }
+ ],
+ "elapsed_ms": 58
+}

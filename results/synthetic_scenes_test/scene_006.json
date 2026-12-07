@@ -1,0 +1,125 @@
+{
+ "synthetic": true,
+ "plants": [
+  {
+   "box": [
+    11,
+    9,
+    76,
+    75
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy141_jpg.rf.f9f7ebefe7f6c721c2c46c63ee5a16f3.jpg"
+  },
+  {
+   "box": [
+    87,
+    14,
+    141,
+    69
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy106_jpg.rf.7cbe22164aec0f6f7b3822d812138ae8.jpg"
+  },
+  {
+   "box": [
+    170,
+    8,
+    216,
+    57
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy153_jpg.rf.896731366153ca542f4973731acc29e4.jpg"
+  },
+  {
+   "box": [
+    248,
+    3,
+    310,
+    64
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy107_jpg.rf.927f6a45d1c23905338dae4a0af0445a.jpg"
+  },
+  {
+   "box": [
+    12,
+    94,
+    69,
+    152
+   ],
+   "label": "diseased",
+   "source": "1_jpg.rf.beab3bef1c9dc1a2a3e0b2d6b0d55f80.jpg"
+  },
+  {
+   "box": [
+    82,
+    89,
+    150,
+    157
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy155_jpg.rf.86c8325dfe9c78ca2a0359e604ab1254.jpg"
+  },
+  {
+   "box": [
+    174,
+    85,
+    230,
+    142
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy67_jpg.rf.5016f09260ae74911e6deec86c0f4f75.jpg"
+  },
+  {
+   "box": [
+    254,
+    89,
+    308,
+    143
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy333_jpg.rf.a34fcb21ea9c46c45c09b46b0d1120c6.jpg"
+  },
+  {
+   "box": [
+    10,
+    169,
+    70,
+    233
+   ],
+   "label": "diseased",
+   "source": "bc14_png.rf.fcb9d952c28bd6744a9a6e099f99f8be.jpg"
+  },
+  {
+   "box": [
+    95,
+    166,
+    154,
+    224
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy201_jpg.rf.57417831b191f68749437bacb04327ad.jpg"
+  },
+  {
+   "box": [
+    173,
+    170,
+    218,
+    227
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy253_jpg.rf.7a246ed62c42308ecfa65f65087a15ca.jpg"
+  },
+  {
+   "box": [
+    247,
+    164,
+    308,
+    225
+   ],
+   "label": "diseased",
+   "source": "bc7_png.rf.6bbf49899251f1b31b454fae34e184b8.jpg"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "synthetic": true,
+ "plants": [
+  {
+   "box": [
+    11,
+    12,
+    65,
+    65
+   ],
+   "label": "diseased",
+   "source": "2_jpg.rf.a078a2760fc580aa83bc502202d13183.jpg"
+  },
+  {
+   "box": [
+    96,
+    13,
+    155,
+    71
+   ],
+   "label": "diseased",
+   "source": "89_jpg.rf.bc3b3d7937ebf83f87f1aa7497bf2a03.jpg"
+  },
+  {
+   "box": [
+    168,
+    6,
+    227,
+    64
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy319_jpg.rf.80bf3c6ab87c93d283448b9bfbb53ae1.jpg"
+  },
+  {
+   "box": [
+    251,
+    18,
+    305,
+    73
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy2_jpg.rf.72f35332d0711a4699db08b30182cb64.jpg"
+  },
+  {
+   "box": [
+    2,
+    80,
+    71,
+    148
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy236_jpg.rf.a35ac0a5be83591697a9c85f1c4833a3.jpg"
+  },
+  {
+   "box": [
+    98,
+    96,
+    152,
+    150
+   ],
+   "label": "diseased",
+   "source": "1_jpg.rf.beab3bef1c9dc1a2a3e0b2d6b0d55f80.jpg"
+  },
+  {
+   "box": [
+    172,
+    92,
+    231,
+    151
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy108_jpg.rf.0f67bb2420b5d2b893870e59a5d1aaf7.jpg"
+  },
+  {
+   "box": [
+    247,
+    93,
+    307,
+    153
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy216_jpg.rf.cb138fa2b3dba22020602bd4a42d8c49.jpg"
+  },
+  {
+   "box": [
+    15,
+    171,
+    71,
+    226
+   ],
+   "label": "diseased",
+   "source": "118_jpg.rf.00fef6d1efdc452e925ccc0df0c2145b.jpg"
+  },
+  {
+   "box": [
+    85,
+    176,
+    144,
+    235
+   ],
+   "label": "diseased",
+   "source": "DM9_png.rf.b9908b62ef89a4856dc766ad84448087.jpg"
+  },
+  {
+   "box": [
+    179,
+    173,
+    229,
+    226
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy254_jpg.rf.4c150e3e5ae168921e01f71dee28534c.jpg"
+  },
+  {
+   "box": [
+    249,
+    167,
+    308,
+    226
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy167_jpg.rf.cd90d348cd99560b8e329ed3e31b8331.jpg"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "synthetic": true,
+ "plants": [
+  {
+   "box": [
+    13,
+    19,
+    66,
+    72
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy108_jpg.rf.0f67bb2420b5d2b893870e59a5d1aaf7.jpg"
+  },
+  {
+   "box": [
+    91,
+    11,
+    152,
+    72
+   ],
+   "label": "diseased",
+   "source": "89_jpg.rf.bc3b3d7937ebf83f87f1aa7497bf2a03.jpg"
+  },
+  {
+   "box": [
+    173,
+    5,
+    238,
+    70
+   ],
+   "label": "diseased",
+   "source": "DM13_png.rf.cfa5101f535ec941c0220ed5d18c4526.jpg"
+  },
+  {
+   "box": [
+    254,
+    12,
+    315,
+    73
+   ],
+   "label": "diseased",
+   "source": "Screenshot_2022-12-28-19-33-53-079_com-google-android-googlequicksearchbox_png.rf.76f40bd1f09c74e09cb422f70933866c.jpg"
+  },
+  {
+   "box": [
+    14,
+    77,
+    80,
+    148
+   ],
+   "label": "diseased",
+   "source": "bc14_png.rf.fcb9d952c28bd6744a9a6e099f99f8be.jpg"
+  },
+  {
+   "box": [
+    84,
+    91,
+    144,
+    152
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy149_jpg.rf.b072bbbb059c50a92eff40b9a0f88e7f.jpg"
+  },
+  {
+   "box": [
+    168,
+    89,
+    230,
+    155
+   ],
+   "label": "diseased",
+   "source": "103_jpg.rf.508ee69c37bc9f77d6f1bcf7b022932b.jpg"
+  },
+  {
+   "box": [
+    242,
+    87,
+    305,
+    149
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy137_jpg.rf.807ad358e5a7a0e927c5ad76d0a2dcd9.jpg"
+  },
+  {
+   "box": [
+    13,
+    180,
+    53,
+    233
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy253_jpg.rf.7a246ed62c42308ecfa65f65087a15ca.jpg"
+  },
+  {
+   "box": [
+    94,
+    172,
+    143,
+    221
+   ],
+   "label": "diseased",
+   "source": "32_jpg.rf.1f782563d49d5a78017c5ba89f40eb0f.jpg"
+  },
+  {
+   "box": [
+    161,
+    170,
+    228,
+    237
+   ],
+   "label": "diseased",
+   "source": "99_jpg.rf.035309868992cddad2c4044123328c24.jpg"
+  },
+  {
+   "box": [
+    251,
+    170,
+    307,
+    221
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy288_jpg.rf.3323b3d117fe8547b13c8e7ba54f6761.jpg"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "synthetic": true,
+ "plants": [
+  {
+   "box": [
+    14,
+    9,
+    72,
+    67
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy107_jpg.rf.927f6a45d1c23905338dae4a0af0445a.jpg"
+  },
+  {
+   "box": [
+    91,
+    9,
+    144,
+    64
+   ],
+   "label": "diseased",
+   "source": "2_jpg.rf.a078a2760fc580aa83bc502202d13183.jpg"
+  },
+  {
+   "box": [
+    171,
+    15,
+    233,
+    77
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy137_jpg.rf.807ad358e5a7a0e927c5ad76d0a2dcd9.jpg"
+  },
+  {
+   "box": [
+    256,
+    8,
+    294,
+    60
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy253_jpg.rf.7a246ed62c42308ecfa65f65087a15ca.jpg"
+  },
+  {
+   "box": [
+    3,
+    83,
+    70,
+    150
+   ],
+   "label": "diseased",
+   "source": "Screenshot_2022-12-28-19-34-56-697_com-google-android-googlequicksearchbox_png.rf.a9d3a6dcc6feb62a82a0087af8b21e31.jpg"
+  },
+  {
+   "box": [
+    83,
+    81,
+    151,
+    149
+   ],
+   "label": "diseased",
+   "source": "6_jpg.rf.1d6674f439a142ca69806d8c757661d2.jpg"
+  },
+  {
+   "box": [
+    169,
+    96,
+    237,
+    153
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy95_jpg.rf.5ea1dd5101292b240afcacf24ee57300.jpg"
+  },
+  {
+   "box": [
+    248,
+    86,
+    313,
+    150
+   ],
+   "label": "diseased",
+   "source": "12_jpg.rf.3ceba50b47bcc7b5f49ad60c3f0f18bb.jpg"
+  },
+  {
+   "box": [
+    7,
+    177,
+    64,
+    234
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy106_jpg.rf.7cbe22164aec0f6f7b3822d812138ae8.jpg"
+  },
+  {
+   "box": [
+    81,
+    167,
+    148,
+    234
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy23_jpg.rf.f52bb1b34715020a4011f84cc8070d1d.jpg"
+  },
+  {
+   "box": [
+    162,
+    164,
+    227,
+    228
+   ],
+   "label": "diseased",
+   "source": "114_jpg.rf.4792503b7eded744595dddf1291e8bb8.jpg"
+  },
+  {
+   "box": [
+    247,
+    165,
+    315,
+    233
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy319_jpg.rf.80bf3c6ab87c93d283448b9bfbb53ae1.jpg"
+  }
+ ]
+}

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiểm tra sức khỏe cải ngồng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #edf2ee;
+      --panel: #ffffff;
+      --ink: #14261c;
+      --muted: #5a6d62;
+      --line: #d3dfd6;
+      --soft: #e3ece5;
+      --leaf: #2b7a4b;
+      --leaf-dark: #1d5b38;
+      --sick: #d4402f;
+      --warn: #d99a1e;
+      --radius: 10px;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(20px, 4vw, 48px) 16px 56px; line-height: 1.55; }
+    .wrap { width: min(100%, 1040px); margin: 0 auto; }
+    header { max-width: 640px; margin-bottom: 28px; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; }
+    .intro { margin: 12px 0 0; color: var(--muted); }
+    h2 { margin: 0; font-size: 1.15rem; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+    .panel { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+
+    .camera-action p { margin: 6px 0 14px; color: var(--muted); font-size: .95rem; }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--muted); font-size: .9rem; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    label { display: block; margin: 0 0 6px; font-weight: 500; font-size: .95rem; }
+    select, input[type="file"] {
+      display: block; width: 100%; padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 8px; background: #fff;
+      color: var(--ink); font: inherit; font-size: .95rem;
+    }
+    input[type="file"]::file-selector-button {
+      margin-right: 12px; padding: 6px 12px; border: 0; border-radius: 6px;
+      background: var(--soft); color: var(--leaf-dark); font: inherit; font-weight: 500; cursor: pointer;
+    }
+    .help { margin: 8px 0 18px; color: var(--muted); font-size: .88rem; }
+    .field + .field { margin-top: 16px; }
+
+    button {
+      display: block; width: 100%; padding: 13px 18px;
+      border: 1px solid var(--leaf); border-radius: 8px;
+      background: var(--leaf); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+      transition: background-color .15s;
+    }
+    button:hover { background: var(--leaf-dark); }
+    button.secondary { background: #fff; color: var(--leaf-dark); }
+    button.secondary:hover { background: var(--soft); }
+    button:disabled { opacity: .55; cursor: wait; }
+    :focus-visible { outline: 3px solid #8cc9a3; outline-offset: 2px; }
+    #submit { margin-top: 18px; }
+
+    .preview { display: none; width: 100%; max-height: 420px; margin-top: 16px; object-fit: contain; border-radius: 8px; background: var(--soft); }
+    .message { min-height: 22px; margin: 14px 0 0; color: var(--muted); font-size: .92rem; }
+    .message.error { color: var(--sick); font-weight: 500; }
+
+    .empty { padding: 36px 8px; color: var(--muted); text-align: center; }
+    .empty strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 1.05rem; }
+
+    .result { display: none; padding-left: 18px; border-left: 5px solid var(--line); }
+    .result[data-state="ok"] { border-left-color: var(--leaf); }
+    .result[data-state="unsure"] { border-left-color: var(--warn); }
+    .result[data-state="sick"] { border-left-color: var(--sick); }
+    .result h2 { font-size: clamp(1.3rem, 3.5vw, 1.7rem); line-height: 1.25; }
+    .result[data-state="sick"] h2 { color: var(--sick); }
+    .result[data-state="ok"] h2 { color: var(--leaf-dark); }
+    .detail { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+    .warning { margin: 8px 0 0; color: #8a6210; font-weight: 500; }
+    .warning:empty { display: none; }
+
+    .plant-bar { display: flex; gap: 3px; margin: 18px 0 0; }
+    .plant-bar:empty { display: none; }
+    .plant-bar span { flex: 1 1 0; min-width: 8px; height: 16px; border-radius: 3px; background: var(--leaf); }
+    .plant-bar .sick { background: var(--sick); }
+    .plant-bar .unsure { background: var(--warn); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; color: var(--muted); font-size: .85rem; }
+    .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; vertical-align: -1px; }
+    .legend:empty { display: none; }
+
+    .camera-preview { display: none; width: 100%; max-height: 420px; margin-top: 18px; object-fit: contain; border-radius: 8px; background: var(--soft); }
+    .plant-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 24px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .plant-list li { padding: 9px 0 9px 14px; border-top: 1px solid var(--line); border-left: 4px solid var(--leaf); font-size: .93rem; }
+    .plant-list li.diseased { border-left-color: var(--sick); }
+    .plant-list li.uncertain { border-left-color: var(--warn); }
+
+    .history { margin-top: 36px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .history-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .history-head button { width: auto; padding: 8px 16px; font-size: .9rem; }
+    .day-picker { display: flex; align-items: end; gap: 12px; margin-bottom: 12px; }
+    .day-picker label { flex: 1; margin: 0; }
+    .day-picker input { display: block; width: 100%; margin-top: 5px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; }
+    .day-picker button { width: auto; padding: 9px 16px; }
+    .capture-status { min-height: 22px; margin: 0 0 18px; color: var(--muted); font-size: .92rem; }
+    .daily-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .slot-panel { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #f9fbf9; }
+    .slot-panel h3, .manual-captures h3 { margin: 0 0 10px; font-size: 1rem; }
+    .slot-empty { margin: 0; padding: 18px 10px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .9rem; text-align: center; }
+    .manual-captures { margin-top: 22px; }
+    .capture-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+    .capture-card { overflow: hidden; border: 1px solid var(--line); border-top: 4px solid var(--leaf); border-radius: var(--radius); background: var(--panel); }
+    .capture-card.sick { border-top-color: var(--sick); }
+    .capture-card.unsure { border-top-color: var(--warn); }
+    .capture-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--soft); }
+    .capture-info { padding: 12px 14px 14px; }
+    .capture-info strong { display: block; font-size: .95rem; line-height: 1.35; }
+    .capture-info p { margin: 4px 0 0; color: var(--muted); font-size: .85rem; }
+
+    .note { max-width: 720px; margin: 36px 0 0; color: var(--muted); font-size: .85rem; }
+
+    @media (max-width: 800px) { .layout, .daily-slots { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Kiểm tra sức khỏe cải ngồng</h1>
+      <p class="intro">Theo dõi ảnh ESP32-CAM theo ngày: lịch chụp buổi sáng 07:00 và buổi tối 19:00, kèm các lần chụp thủ công.</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel" aria-label="Nhập ảnh">
+        <div class="camera-action">
+          <h2>Chụp từ ESP32-CAM</h2>
+          <p>Chụp thủ công sẽ được lưu vào nhật ký của ngày hôm nay.</p>
+          <button id="capture-camera" type="button">Chụp và phân tích</button>
+        </div>
+
+        <div class="divider">hoặc tải ảnh lên</div>
+
+        <form id="upload-form">
+          <div class="field">
+            <label for="analysis-mode">Cách phân tích</label>
+            <select id="analysis-mode">
+              <option value="scene">Ảnh toàn cảnh: tách và đánh giá từng cây</option>
+              <option value="single">Ảnh một cây: đánh giá cả ảnh</option>
+            </select>
+            <p id="mode-help" class="help">Chọn ảnh có nhiều cây; hệ thống sẽ tự tách và phân loại từng cây.</p>
+            <p class="help">Ảnh tải lên chỉ để demo, không lưu vào nhật ký theo ngày.</p>
+          </div>
+          <div class="field">
+            <label for="image-file">Chọn ảnh</label>
+            <input id="image-file" name="file" type="file" accept="image/*" required>
+          </div>
+          <img id="preview" class="preview" alt="Ảnh cây đã chọn">
+          <canvas id="annotated" class="preview" aria-label="Ảnh toàn cảnh với kết quả phân tích từng cây"></canvas>
+          <button id="submit" type="submit" class="secondary">Phân tích ảnh</button>
+        </form>
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <section class="panel" aria-label="Kết quả" aria-live="polite">
+        <div id="empty-state" class="empty">
+          <strong>Chưa có kết quả</strong>
+          Chụp từ ESP32-CAM hoặc chọn một ảnh để bắt đầu.
+        </div>
+        <div id="result" class="result">
+          <h2 id="summary"></h2>
+          <p id="detail" class="detail"></p>
+          <p id="warning" class="warning"></p>
+          <div id="plant-bar" class="plant-bar" role="img" aria-label="Tình trạng từng cây"></div>
+          <div id="legend" class="legend"></div>
+          <img id="camera-preview" class="camera-preview" alt="Ảnh vừa chụp từ ESP32-CAM đã được phân tích">
+          <ul id="plant-list" class="plant-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="history" aria-live="polite">
+      <div class="history-head">
+        <h2>Nhật ký theo ngày</h2>
+        <button id="refresh-captures" class="secondary" type="button">Làm mới</button>
+      </div>
+      <div class="day-picker">
+        <label for="capture-day">Chọn ngày
+          <input id="capture-day" type="date">
+        </label>
+      </div>
+      <p id="capture-status" class="capture-status" role="status">Đang tải nhật ký...</p>
+      <div class="daily-slots">
+        <section class="slot-panel">
+          <h3>Buổi sáng · 07:00</h3>
+          <div id="morning-captures" class="capture-list"></div>
+        </section>
+        <section class="slot-panel">
+          <h3>Buổi tối · 19:00</h3>
+          <div id="evening-captures" class="capture-list"></div>
+        </section>
+      </div>
+      <section class="manual-captures">
+        <h3>Chụp thủ công trong ngày</h3>
+        <div id="manual-captures" class="capture-list"></div>
+      </section>
+    </section>
+
+    <p class="note">Kết quả chỉ mang tính tham khảo. Model chỉ phân loại khỏe/bệnh và chưa được kiểm chứng trên ảnh thực tế trong nhà kính. Chế độ toàn cảnh tách cây dựa trên màu lá; ánh sáng hoặc nền phức tạp có thể ảnh hưởng kết quả.</p>
+  </div>
+
+  <script>
+    const form = document.getElementById('upload-form');
+    const fileInput = document.getElementById('image-file');
+    const analysisMode = document.getElementById('analysis-mode');
+    const preview = document.getElementById('preview');
+    const annotated = document.getElementById('annotated');
+    const button = document.getElementById('submit');
+    const cameraButton = document.getElementById('capture-camera');
+    const cameraPreview = document.getElementById('camera-preview');
+    const message = document.getElementById('message');
+    const result = document.getElementById('result');
+    const emptyState = document.getElementById('empty-state');
+    const plantList = document.getElementById('plant-list');
+    const plantBar = document.getElementById('plant-bar');
+    const legend = document.getElementById('legend');
+    const captureDay = document.getElementById('capture-day');
+    const captureStatus = document.getElementById('capture-status');
+    const refreshCaptures = document.getElementById('refresh-captures');
+    const morningCaptures = document.getElementById('morning-captures');
+    const eveningCaptures = document.getElementById('evening-captures');
+    const manualCaptures = document.getElementById('manual-captures');
+    let previewUrl;
+
+    function setMessage(text, isError = false) {
+      message.textContent = text;
+      message.className = isError ? 'message error' : 'message';
+    }
+
+    function showResult(on) {
+      result.style.display = on ? 'block' : 'none';
+      emptyState.style.display = on ? 'none' : 'block';
+    }
+
+    function clearResults() {
+      showResult(false);
+      annotated.style.display = 'none';
+      cameraPreview.style.display = 'none';
+      preview.style.display = fileInput.files[0] ? 'block' : 'none';
+      plantList.replaceChildren();
+      plantBar.replaceChildren();
+      legend.replaceChildren();
+      setMessage('');
+    }
+
+    function plantState(plant) {
+      return plant.label === 'diseased' ? 'sick' : plant.uncertain ? 'unsure' : 'ok';
+    }
+
+    // Thanh trạng thái: mỗi ô là một cây (xanh = khỏe, đỏ = nghi bệnh, vàng = cần kiểm tra).
+    function renderBar(plants) {
+      plantBar.replaceChildren();
+      legend.replaceChildren();
+      const counts = { ok: 0, sick: 0, unsure: 0 };
+      for (const plant of plants) {
+        const state = plant.label === 'diseased' ? 'sick' : plant.uncertain ? 'unsure' : 'ok';
+        counts[state]++;
+        const segment = document.createElement('span');
+        segment.className = state;
+        segment.title = `Cây #${plant.id ?? 1}`;
+        plantBar.appendChild(segment);
+      }
+      const names = { ok: ['Khỏe', 'var(--leaf)'], sick: ['Nghi bệnh', 'var(--sick)'], unsure: ['Cần kiểm tra', 'var(--warn)'] };
+      for (const key of ['ok', 'sick', 'unsure']) {
+        if (!counts[key]) continue;
+        const item = document.createElement('span');
+        const dot = document.createElement('i');
+        dot.style.background = names[key][1];
+        item.append(dot, `${names[key][0]}: ${counts[key]}`);
+        legend.appendChild(item);
+      }
+      const hasSick = counts.sick > 0;
+      result.dataset.state = !plants.length ? 'none' : hasSick ? 'sick' : counts.unsure ? 'unsure' : 'ok';
+    }
+
+    analysisMode.addEventListener('change', () => {
+      document.getElementById('mode-help').textContent = analysisMode.value === 'scene'
+        ? 'Chọn ảnh có nhiều cây; hệ thống sẽ tự tách và phân loại từng cây.'
+        : 'Chọn ảnh tập trung vào một cây để phân loại toàn bộ ảnh.';
+      clearResults();
+    });
+
+    fileInput.addEventListener('change', () => {
+      clearResults();
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      const file = fileInput.files[0];
+      if (!file) return;
+      previewUrl = URL.createObjectURL(file);
+      preview.src = previewUrl;
+    });
+
+    async function drawScene(file, plants) {
+      const bitmap = await createImageBitmap(file);
+      annotated.width = bitmap.width;
+      annotated.height = bitmap.height;
+      const context = annotated.getContext('2d');
+      context.drawImage(bitmap, 0, 0);
+      bitmap.close();
+
+      const lineWidth = Math.max(2, annotated.width / 320);
+      const fontSize = Math.max(12, annotated.width / 32);
+      context.lineWidth = lineWidth;
+      context.font = `bold ${fontSize}px "Be Vietnam Pro", system-ui, sans-serif`;
+      for (const plant of plants) {
+        const [x1, y1, x2, y2] = plant.box;
+        const color = plant.uncertain ? '#d99a1e' : plant.label === 'diseased' ? '#d4402f' : '#2b7a4b';
+        const label = `#${plant.id} ${plant.label === 'diseased' ? 'BỆNH' : 'KHỎE'} ${(plant.p_diseased * 100).toFixed(0)}%`;
+        context.strokeStyle = color;
+        context.fillStyle = color;
+        context.strokeRect(x1, y1, x2 - x1, y2 - y1);
+        const labelY = Math.max(fontSize + 4, y1);
+        const labelWidth = context.measureText(label).width + 10;
+        context.fillRect(x1, labelY - fontSize - 6, labelWidth, fontSize + 8);
+        context.fillStyle = '#fff';
+        context.fillText(label, x1 + 5, labelY - 5);
+      }
+      annotated.style.display = 'block';
+      preview.style.display = 'none';
+    }
+
+    function renderPlants(plants) {
+      plantList.replaceChildren();
+      renderBar(plants);
+      for (const plant of plants) {
+        const item = document.createElement('li');
+        item.className = `${plant.label}${plant.uncertain ? ' uncertain' : ''}`;
+        const label = plant.label === 'diseased' ? 'Nghi bệnh' : 'Khỏe';
+        item.textContent = `Cây #${plant.id}: ${label}, xác suất bệnh ${(plant.p_diseased * 100).toFixed(1)}%${plant.uncertain ? ' (cần kiểm tra)' : ''}`;
+        plantList.appendChild(item);
+      }
+    }
+
+    function renderCaptureCard(capture) {
+      const analysis = capture.result;
+      const isScene = typeof analysis.n_plants === 'number';
+      const card = document.createElement('article');
+      const state = isScene
+        ? (analysis.n_diseased > 0 ? 'sick' : 'ok')
+        : (analysis.label === 'diseased' ? 'sick' : analysis.uncertain ? 'unsure' : 'ok');
+      card.className = `capture-card ${state}`;
+      const image = document.createElement('img');
+      image.src = capture.image_url;
+      image.alt = 'Ảnh với kết quả phân tích';
+      image.loading = 'lazy';
+      const info = document.createElement('div');
+      info.className = 'capture-info';
+      const heading = document.createElement('strong');
+      heading.textContent = isScene
+        ? `${analysis.n_plants} cây, ${analysis.n_diseased} cây nghi bệnh`
+        : `${analysis.label === 'diseased' ? 'Nghi bệnh' : 'Khỏe'}, xác suất bệnh ${(analysis.p_diseased * 100).toFixed(1)}%`;
+      const timestamp = document.createElement('p');
+      timestamp.textContent = new Date(capture.captured_at).toLocaleTimeString('vi-VN', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      info.append(heading, timestamp);
+      card.append(image, info);
+      return card;
+    }
+
+    function renderCaptureGroup(container, captures, emptyMessage) {
+      container.replaceChildren();
+      if (!captures.length) {
+        const empty = document.createElement('p');
+        empty.className = 'slot-empty';
+        empty.textContent = emptyMessage;
+        container.appendChild(empty);
+        return;
+      }
+      for (const capture of captures) container.appendChild(renderCaptureCard(capture));
+    }
+
+    async function loadCaptures() {
+      refreshCaptures.disabled = true;
+      captureStatus.textContent = 'Đang tải nhật ký...';
+      try {
+        const response = await fetch(`/captures?day=${encodeURIComponent(captureDay.value)}`);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Không thể tải nhật ký phân tích.');
+
+        const morning = data.captures.filter(capture => capture.slot === 'morning');
+        const evening = data.captures.filter(capture => capture.slot === 'evening');
+        const manual = data.captures.filter(capture => !['morning', 'evening'].includes(capture.slot));
+        renderCaptureGroup(morningCaptures, morning, 'Chưa có ảnh buổi sáng cho ngày này.');
+        renderCaptureGroup(eveningCaptures, evening, 'Chưa có ảnh buổi tối cho ngày này.');
+        renderCaptureGroup(manualCaptures, manual, 'Chưa có lần chụp thủ công trong ngày.');
+        captureStatus.textContent =
+          `Ngày ${new Date(`${captureDay.value}T00:00:00`).toLocaleDateString('vi-VN')}: ` +
+          `buổi sáng ${morning.length ? 'đã có ảnh' : 'chưa có ảnh'}, ` +
+          `buổi tối ${evening.length ? 'đã có ảnh' : 'chưa có ảnh'}, ` +
+          `${manual.length} lần chụp thủ công.`;
+      } catch (error) {
+        captureStatus.textContent = error.message || 'Đã xảy ra lỗi khi tải nhật ký.';
+      } finally {
+        refreshCaptures.disabled = false;
+      }
+    }
+
+    refreshCaptures.addEventListener('click', loadCaptures);
+    captureDay.addEventListener('change', loadCaptures);
+
+    function getLocalDate() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    cameraButton.addEventListener('click', async () => {
+      cameraButton.disabled = true;
+      setMessage('Đang chụp ảnh từ ESP32-CAM và phân tích...');
+      showResult(false);
+      preview.style.display = 'none';
+      annotated.style.display = 'none';
+      try {
+        const response = await fetch('/analyze');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Không thể chụp ảnh từ ESP32-CAM.');
+
+        document.getElementById('summary').textContent =
+          `Đã tách ${data.n_plants} cây, ${data.n_diseased} cây nghi bệnh`;
+        document.getElementById('detail').textContent =
+          `Nguồn: ESP32-CAM. Thời gian phân tích: ${data.elapsed_ms} ms`;
+        document.getElementById('warning').textContent = data.n_plants
+          ? ''
+          : 'Không tách được cây nào. Hãy thử chụp rõ hơn hoặc chọn ảnh toàn cảnh từ trên xuống.';
+        renderPlants(data.plants);
+        cameraPreview.src = `/latest.jpg?t=${Date.now()}`;
+        cameraPreview.style.display = 'block';
+        showResult(true);
+        setMessage('Đã chụp và phân tích ảnh từ ESP32-CAM.');
+        captureDay.value = getLocalDate();
+        await loadCaptures();
+      } catch (error) {
+        setMessage(error.message || 'Đã xảy ra lỗi khi chụp ảnh từ ESP32-CAM.', true);
+      } finally {
+        cameraButton.disabled = false;
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      button.disabled = true;
+      setMessage('Đang phân tích ảnh...');
+      showResult(false);
+      annotated.style.display = 'none';
+      cameraPreview.style.display = 'none';
+      preview.style.display = 'block';
+      try {
+        const body = new FormData();
+        body.append('file', file);
+        const endpoint = analysisMode.value === 'scene' ? '/analyze' : '/predict';
+        const response = await fetch(endpoint, { method: 'POST', body });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Không thể phân tích ảnh.');
+
+        if (analysisMode.value === 'scene') {
+          document.getElementById('summary').textContent =
+            `Đã tách ${data.n_plants} cây, ${data.n_diseased} cây nghi bệnh`;
+          document.getElementById('detail').textContent =
+            `Chế độ: ${data.mode}. Thời gian: ${data.elapsed_ms} ms`;
+          document.getElementById('warning').textContent = data.n_plants
+            ? ''
+            : 'Không tách được cây nào. Hãy thử ảnh rõ hơn hoặc ảnh chụp từ trên xuống.';
+          renderPlants(data.plants);
+          await drawScene(file, data.plants);
+        } else {
+          const isDiseased = data.label === 'diseased';
+          document.getElementById('summary').textContent = isDiseased
+            ? 'Có dấu hiệu bệnh'
+            : 'Dự đoán cây khỏe';
+          document.getElementById('detail').textContent =
+            `Xác suất model đánh giá là bệnh: ${(data.p_diseased * 100).toFixed(1)}%`;
+          document.getElementById('warning').textContent = data.uncertain
+            ? 'Kết quả gần ngưỡng phân loại; nên kiểm tra ảnh/cây trực tiếp.'
+            : '';
+          plantList.replaceChildren();
+          renderBar([{ id: 1, label: data.label, uncertain: data.uncertain }]);
+        }
+        showResult(true);
+        setMessage('Phân tích demo hoàn tất; ảnh tải lên không được lưu vào nhật ký.');
+      } catch (error) {
+        setMessage(error.message || 'Đã xảy ra lỗi khi phân tích ảnh.', true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    showResult(false);
+    captureDay.value = getLocalDate();
+    loadCaptures();
+    window.setInterval(loadCaptures, 60000);
+  </script>
+</body>
+</html>

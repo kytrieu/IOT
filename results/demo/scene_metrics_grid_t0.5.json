@@ -1,0 +1,23 @@
+{
+ "mode": "grid",
+ "threshold": 0.5,
+ "scenes": 40,
+ "gt_plants": 480,
+ "pred_plants": 475,
+ "detection_recall": 0.9895833333333334,
+ "detection_precision": 1.0,
+ "cls_accuracy_on_matched": 0.7684210526315789,
+ "diseased_recall": 0.6511627906976745,
+ "healthy_recall": 0.8653846153846154,
+ "confusion_matrix[true][pred] (0=healthy,1=diseased)": [
+  [
+   225,
+   35
+  ],
+  [
+   75,
+   140
+  ]
+ ],
+ "median_ms_per_image_cpu": 40.0
+}

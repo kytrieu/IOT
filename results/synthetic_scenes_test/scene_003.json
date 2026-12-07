@@ -1,0 +1,125 @@
+{
+ "synthetic": true,
+ "plants": [
+  {
+   "box": [
+    16,
+    5,
+    73,
+    62
+   ],
+   "label": "diseased",
+   "source": "Screenshot_2022-12-28-19-34-56-697_com-google-android-googlequicksearchbox_png.rf.a9d3a6dcc6feb62a82a0087af8b21e31.jpg"
+  },
+  {
+   "box": [
+    87,
+    9,
+    148,
+    71
+   ],
+   "label": "diseased",
+   "source": "1_jpg.rf.beab3bef1c9dc1a2a3e0b2d6b0d55f80.jpg"
+  },
+  {
+   "box": [
+    172,
+    9,
+    238,
+    75
+   ],
+   "label": "diseased",
+   "source": "bc15_png.rf.d017d3089b01cc7597385721d3dcdde0.jpg"
+  },
+  {
+   "box": [
+    251,
+    3,
+    318,
+    69
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy137_jpg.rf.807ad358e5a7a0e927c5ad76d0a2dcd9.jpg"
+  },
+  {
+   "box": [
+    15,
+    97,
+    70,
+    147
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy153_jpg.rf.896731366153ca542f4973731acc29e4.jpg"
+  },
+  {
+   "box": [
+    92,
+    86,
+    150,
+    144
+   ],
+   "label": "diseased",
+   "source": "DM9_png.rf.b9908b62ef89a4856dc766ad84448087.jpg"
+  },
+  {
+   "box": [
+    171,
+    103,
+    227,
+    145
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy253_jpg.rf.7a246ed62c42308ecfa65f65087a15ca.jpg"
+  },
+  {
+   "box": [
+    248,
+    88,
+    300,
+    141
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy202_jpg.rf.e7d301b938785f3671c476430e144d7c.jpg"
+  },
+  {
+   "box": [
+    2,
+    166,
+    71,
+    228
+   ],
+   "label": "diseased",
+   "source": "31_jpg.rf.140f2e287dcdad23a6264bcb69b8849b.jpg"
+  },
+  {
+   "box": [
+    88,
+    178,
+    145,
+    220
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy201_jpg.rf.57417831b191f68749437bacb04327ad.jpg"
+  },
+  {
+   "box": [
+    169,
+    174,
+    230,
+    234
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy121_jpg.rf.68cfa5b0ffe891143b9ec2f6b0b67324.jpg"
+  },
+  {
+   "box": [
+    243,
+    166,
+    309,
+    232
+   ],
+   "label": "healthy",
+   "source": "bokchoy_healthy106_jpg.rf.7cbe22164aec0f6f7b3822d812138ae8.jpg"
+  }
+ ]
+}
